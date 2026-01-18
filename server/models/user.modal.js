@@ -3,20 +3,21 @@ import mongoose from "mongoose";
 const User = new mongoose.Schema(
 	{
 		firstname: {
-			type: "string",
+			type: String,
 			required: true,
 		},
 		email: {
-			type: "string",
+			type: String,
 			required: true,
+			unique: true,
 		},
 		password: {
-			type: "string",
+			type: String,
 			required: true,
 		},
-		quote: { type: "string" },
+		quote: { type: String },
 	},
-	{ collation: "user-data" }
+	{ collection: "user-data" }
 );
 
 const model = mongoose.model("UserData", User);

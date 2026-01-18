@@ -1,7 +1,8 @@
-import "./App.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-function App() {
+function Register() {
+	const navigate = useNavigate();
 	const [firstName, setFirstName] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -9,14 +10,18 @@ function App() {
 	const handleSubmit = async (event) => {
 		event.preventDefault();
 
-		const response = await fetch("http://localhost:3002/api/register", {
+		const response = await fetch("http://localhost:3222/api/register", {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
 			},
 			body: JSON.stringify({ firstName, email, password }),
 		});
-		// const data = await response.json();
+		const data = await response.json();
+		console.log(data, "++");
+		if (data.status === "ok") {
+			navigate("/login");
+		}
 	};
 	return (
 		<div>
@@ -52,4 +57,4 @@ function App() {
 	);
 }
 
-export default App;
+export default Register;
